@@ -1,0 +1,13 @@
+services:
+  diarizer:
+    build: .
+    image: diarizer:latest
+    container_name: diarizer
+    restart: unless-stopped
+    env_file: bot.env  # written by deploy.sh from deploy/.env
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

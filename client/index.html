@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diarizer</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo"></span>
+        <div>
+          <h1>Diarizer</h1>
+          <p>Nemotron 3 Diarization · speakers numbered in order of arrival</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="status" class="pill">Disconnected</span>
+        <span id="lag" class="pill muted" title="Time between the newest result and now">lag –</span>
+        <button id="reset" disabled>Reset speakers</button>
+        <button id="connect" class="primary">Connect mic</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="now">
+        <div class="label">Now</div>
+        <div id="now" class="now-value silence">Silence</div>
+        <div id="now-sub" class="now-sub">Connect and start talking</div>
+      </section>
+
+      <section id="speakers" class="speakers"></section>
+
+      <section class="timeline-wrap">
+        <div class="section-head">
+          <h2>Timeline</h2>
+          <span class="muted">last 30 seconds · bar height is speech probability</span>
+        </div>
+        <canvas id="timeline"></canvas>
+      </section>
+
+      <section class="compare">
+        <div class="feed" id="nova-feed">
+          <div class="feed-head">
+            <h2>Deepgram Nova-3</h2>
+            <span class="muted">Deepgram's own diarization</span>
+          </div>
+          <div class="feed-body"><ol class="rows"></ol><div class="live"></div></div>
+        </div>
+        <div class="feed" id="flux-feed">
+          <div class="feed-head">
+            <h2>Deepgram Flux + Nemotron</h2>
+            <span class="muted">each word labeled by the diarizer above</span>
+          </div>
+          <div class="feed-body"><ol class="rows"></ol><div class="live"></div></div>
+        </div>
+        <p class="compare-note muted">The two speaker numberings are independent: Speaker 2 on the left isn't necessarily Speaker 2 on the right.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

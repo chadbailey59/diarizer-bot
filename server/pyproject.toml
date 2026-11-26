@@ -1,0 +1,11 @@
+[project]
+name = "diarizer-bot"
+version = "0.1.0"
+description = "Pipecat bot that streams live speaker diarization with NVIDIA Streaming Sortformer"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pipecat-ai[daily,deepgram,runner,webrtc]",
+    # RoPE support for Nemotron-3-Diarization is not in a PyPI release yet (3.0.0).
+    "nemo_toolkit[asr] @ git+https://github.com/NVIDIA-NeMo/Speech@675ec47a4f7b0ffc6159245bdd987f430daa77f9",
+    "python-dotenv",
+]
